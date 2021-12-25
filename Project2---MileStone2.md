@@ -36,7 +36,6 @@ This will executed by calling `insert_into_node_after_spliting()`.
 If you call this function, you have to update the parent again, because there was a split.  
 So you call the `insert_into_parent()` again.  
 
-![image](uploads/04792a5c3f59a3cd50f9772656fca1b4/image.png)
 <br/>
 
 ### `DELETE`
@@ -97,7 +96,6 @@ Spliting internal page is almost same as bpt above, but I have to make new desig
 Because the spliting point is not half of keys number, half of the page size.  
 Here is the picture of my implementation.  
 <br/>  
-![image](uploads/be8b5406f9f412d113e9f0aef76e12ad/image.png)
 Here is one point to see. If there is no space to insert extra (actually overflowed) slot, db will die.  
 To prevent it, I change the situation of split occurs. This reserves extra 12 bytes for extra slot.  
 
@@ -115,8 +113,7 @@ old_node->pointers[i] = temp_pointers[i]; //this is what I'm saying.
 ```
 
 But in page_t, we have "next" instead of it, and "next" is first pointer.  
-So I change the implementation like picture.  
-![image](uploads/76464cd943539fb27ae8c4878142637f/image.png)
+So I change the implementation.
 <br/> 
 The point is, we have to control the each "next" and also update the key in parent with "k_prime".  
 
